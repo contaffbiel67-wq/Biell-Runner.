@@ -16,9 +16,10 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - uses: android-actions/setup-android@v3
-
-      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Setup Android SDK
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - uses: gradle/actions/setup-gradle@v6
         with:
@@ -31,7 +32,8 @@ jobs:
           mkdir project
           unzip -q cloud/BiellRunnerAndroid.zip -d project
 
-      - run: gradle -p project :app:assembleDebug
+      - name: Build APK
+        run: gradle -p project :app:assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
